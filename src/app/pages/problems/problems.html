@@ -1,0 +1,85 @@
+<div class="container-fluid py-3">
+    <input
+        class="form-control"
+        [(ngModel)]="requirement"
+        placeholder="Describe challenge">
+
+        <button
+        class="btn btn-primary mt-2"
+        (click)="generateChallenge()">
+
+        Generate
+
+        </button>
+    <h3>{{ question.title }}</h3>
+  
+    <p>{{ question.description }}</p>
+  
+    <div class="row">
+  
+      <div class="col-md-8 p-0">
+        <h5>HTML</h5>
+  
+        <div
+          #htmlEditor
+          class="editor">
+        </div>
+      </div>
+  
+      <div class="col-md-4 p-0">
+        <h5>CSS</h5>
+  
+        <div
+          #cssEditor
+          class="editor">
+        </div>
+      </div>
+  
+      <div class="col-md-12 mt-3 p-0">
+        <h5>JavaScript</h5>
+  
+        <div
+          #jsEditor
+          class="editor editor-large">
+        </div>
+      </div>
+  
+    </div>
+  
+    <button
+      class="btn btn-primary mt-3"
+      (click)="runCode()">
+      Run
+    </button>
+  
+    <div class="row mt-4">
+  
+      <div class="col-md-12">
+  
+        <h5>Preview</h5>
+  
+        <iframe
+          #previewFrame
+          width="100%"
+          height="800">
+        </iframe>
+  
+      </div>
+  
+      <!-- <div class="col-md-4">
+  
+        <h5>Console</h5>
+  
+        <div class="console-panel">
+  
+          <div *ngFor="let log of logs">
+            {{ log }}
+          </div>
+  
+        </div>
+  
+      </div> -->
+  
+    </div>
+  
+  </div>

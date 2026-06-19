@@ -1,0 +1,363 @@
+<div class="container py-4">
+
+    <h2 class="mb-4">
+      JS Mentor Admin Portal
+    </h2>
+  
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-4">
+  
+      <li class="nav-item">
+  
+        <button
+          class="nav-link active"
+          data-bs-toggle="tab"
+          data-bs-target="#generator">
+  
+          Generate Challenge
+  
+        </button>
+  
+      </li>
+  
+      <li class="nav-item">
+  
+        <button
+          class="nav-link"
+          data-bs-toggle="tab"
+          data-bs-target="#questionBank">
+  
+          Question Bank
+  
+          <span class="badge bg-primary ms-2">
+            {{storedQuestions.length}}
+          </span>
+  
+        </button>
+  
+      </li>
+  
+    </ul>
+  
+    <div class="tab-content">
+  
+      <!-- GENERATOR TAB -->
+      <div
+        id="generator"
+        class="tab-pane fade show active">
+  
+        <div class="card shadow-sm">
+  
+          <div class="card-body">
+  
+            <h4 class="mb-4">
+              Generate Challenge
+            </h4>
+  
+            <div class="mb-3">
+  
+              <label class="form-label">
+                Topic
+              </label>
+  
+              <input
+                class="form-control"
+                [(ngModel)]="challenge.topic">
+  
+            </div>
+  
+            <div class="mb-3">
+  
+              <label class="form-label">
+                Difficulty
+              </label>
+  
+              <select
+                class="form-select"
+                [(ngModel)]="challenge.difficulty">
+  
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Hard</option>
+  
+              </select>
+  
+            </div>
+  
+            <div class="mb-4">
+  
+              <label class="form-label fw-bold">
+                Concepts
+              </label>
+  
+              <div
+                class="form-check"
+                *ngFor="let concept of availableConcepts">
+  
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  [value]="concept"
+                  (change)="toggleConcept($event, concept)">
+  
+                <label class="form-check-label">
+                  {{concept}}
+                </label>
+  
+              </div>
+  
+            </div>
+  
+            <button
+              class="btn btn-primary"
+              (click)="generateQuestion()">
+  
+              Generate Question
+  
+            </button>
+  
+          </div>
+  
+        </div>
+        <!-- <div>{{generatedQuestion | json}}</div> -->
+        <!-- Generated Question -->
+        <div
+          *ngIf="generatedQuestion"
+          class="card mt-4 shadow-sm">
+  
+          <div class="card-body">
+  
+            <div class="d-flex justify-content-between">
+  
+              <h3>
+                {{generatedQuestion.title}}
+              </h3>
+  
+              <span
+                class="badge bg-success">
+  
+                {{challenge.difficulty}}
+  
+              </span>
+  
+            </div>
+  
+            <p class="mt-3">
+              {{generatedQuestion.description}}
+            </p>
+  
+            <h6>
+              Requirements
+            </h6>
+  
+            <ul>
+  
+              <li
+                *ngFor="
+                  let req of
+                  generatedQuestion.requirements">
+  
+                {{req}}
+  
+              </li>
+  
+            </ul>
+  
+            <button
+              class="btn btn-success"
+              (click)="saveChallenge()">
+  
+              Save Challenge
+  
+            </button>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <!-- QUESTION BANK TAB -->
+      <div
+        id="questionBank"
+        class="tab-pane fade">
+  
+        <div class="card shadow-sm">
+  
+          <div class="card-header">
+  
+            <h4 class="mb-0">
+              Stored Challenges
+            </h4>
+  
+          </div>
+  
+          <div class="card-body">
+  
+            <div
+              *ngIf="storedQuestions.length === 0"
+              class="alert alert-info">
+  
+              No challenges created yet.
+  
+            </div>
+  
+            <div
+              class="accordion"
+              id="challengeAccordion">
+  
+              <div
+                class="accordion-item"
+                *ngFor="
+                  let question of storedQuestions;
+                  let i = index">
+  
+                <h2
+                  class="accordion-header">
+  
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    [attr.data-bs-target]="'#collapse' + i">
+  
+                    <div
+                      class="w-100 d-flex justify-content-between align-items-center">
+  
+                      <span>
+                        {{question.title}}
+                      </span>
+  
+                    </div>
+  
+                  </button>
+  
+                </h2>
+  
+                <div
+                  [id]="'collapse' + i"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#challengeAccordion">
+  
+                  <div
+                    class="accordion-body">
+  
+                    <p>
+                      {{question.description}}
+                    </p>
+  
+                    <h6>
+                      Requirements
+                    </h6>
+  
+                    <ul>
+  
+                      <li
+                        *ngFor="
+                          let req of
+                          question.requirements">
+  
+                        {{req}}
+  
+                      </li>
+  
+                    </ul>
+  
+                    <div class="mt-3">
+  
+                      <button
+                        class="btn btn-warning me-2"
+                        (click)="editQuestion(question)">
+  
+                        Edit
+  
+                      </button>
+  
+                      <button
+                        class="btn btn-danger"
+                        (click)="deleteQuestion(question.id)">
+  
+                        Delete
+  
+                      </button>
+  
+                    </div>
+  
+                  </div>
+  
+                </div>
+  
+              </div>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+  
+        <!-- Edit Form -->
+        <div
+          *ngIf="selectedQuestion"
+          class="card mt-4 border-warning">
+  
+          <div class="card-header bg-warning">
+  
+            <strong>
+              Edit Challenge
+            </strong>
+  
+          </div>
+  
+          <div class="card-body">
+  
+            <div class="mb-3">
+  
+              <label class="form-label">
+                Title
+              </label>
+  
+              <input
+                class="form-control"
+                [(ngModel)]="selectedQuestion.title">
+  
+            </div>
+  
+            <div class="mb-3">
+  
+              <label class="form-label">
+                Description
+              </label>
+  
+              <textarea
+                rows="4"
+                class="form-control"
+                [(ngModel)]="selectedQuestion.description">
+              </textarea>
+  
+            </div>
+  
+            <button
+              class="btn btn-success me-2"
+              (click)="updateQuestion()">
+  
+              Update Question
+  
+            </button>
+  
+            <button
+              class="btn btn-secondary"
+              (click)="selectedQuestion = null">
+  
+              Cancel
+  
+            </button>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </div>

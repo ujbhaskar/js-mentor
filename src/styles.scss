@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+.hero-section {
+    background:
+    radial-gradient(circle at top left,
+    rgba(99, 102, 241, 0.35),
+    transparent 40%),
+    radial-gradient(circle at bottom right,
+    rgba(168, 85, 247, 0.25),
+    transparent 40%),
+    #0f172a;
+}
+
+.navbar {
+padding-top: 1rem;
+padding-bottom: 1rem;
+}
+
+.hero-section h1 {
+line-height: 1;
+}
+
+.hero-section .btn-primary {
+padding: 12px 28px;
+}
+
+.hero-section .btn-outline-light {
+padding: 12px 28px;
+}

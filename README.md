@@ -1,59 +1,252 @@
-# FrontendMentorAi
+# JS Mentor 🚀
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+An AI-powered frontend practice platform for learning and mastering **HTML, CSS, and JavaScript** through real-world coding challenges.
 
-## Development server
+JS Mentor allows users to solve frontend interview-style problems directly in the browser using Monaco Editor, run their code in a live preview environment, and receive AI-generated feedback on their solutions.
 
-To start a local development server, run:
+---
+
+## ✨ Features
+
+### 🎯 Challenge Management
+
+* AI-assisted challenge generation
+* Admin portal for creating and managing challenges
+* Store challenges locally using browser localStorage
+* Edit and delete existing challenges
+* Challenge categories and difficulty levels
+
+### 💻 Coding Playground
+
+* Monaco Editor integration
+* Separate editors for:
+
+  * HTML
+  * CSS
+  * JavaScript
+* Dark theme editor experience
+* Syntax highlighting and IntelliSense
+
+### ▶️ Live Preview
+
+* Run code instantly
+* Render output inside a sandboxed iframe
+* Real-time UI preview
+* Browser-like execution environment
+
+### 🐞 Console Output
+
+* Capture and display:
+
+  * console.log()
+  * Runtime errors
+* Dedicated console panel
+
+### 🤖 AI Code Review
+
+* Submit solutions for evaluation
+* Requirement-based scoring
+* Detailed feedback
+* Strengths and improvement suggestions
+* Challenge-specific assessment
+
+### 🎲 Challenge Explorer
+
+* Browse available challenges
+* Select a challenge to solve
+* Random challenge generator
+* Practice at your own pace
+
+---
+
+## 🏗️ Tech Stack
+
+### Frontend
+
+* Angular
+* TypeScript
+* Bootstrap 5
+* Monaco Editor
+
+### AI
+
+* OpenAI Responses API
+* GPT-5
+
+### Storage
+
+* Browser localStorage
+
+### Editor
+
+* Monaco Editor
+* @monaco-editor/loader
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+│
+├── app/
+│
+├── pages/
+│   ├── home/
+│   ├── admin/
+│   └── practice/
+│
+├── services/
+│   ├── openai.service.ts
+│
+├── models/
+│   └── challenge.model.ts
+│
+└── app.routes.ts
+```
+
+---
+
+## 🚀 Getting Started
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start Development Server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Application will be available at:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+## 🔑 OpenAI Configuration
+
+Create your OpenAI API key from:
+
+https://platform.openai.com/api-keys
+
+Configure inside:
+
+```typescript
+openai.service.ts
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
+```typescript
+private client = new OpenAI({
+  apiKey: 'YOUR_API_KEY',
+  dangerouslyAllowBrowser: true
+});
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+> Note:
+> The current MVP uses the OpenAI API directly from the browser for development purposes. For production deployments, API calls should be moved to a backend service.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 👨‍💼 Admin Workflow
 
-```bash
-ng test
-```
+1. Open Admin Portal
+2. Define:
 
-## Running end-to-end tests
+   * Topic
+   * Difficulty
+   * Concepts
+3. Generate challenge
+4. Review challenge
+5. Save challenge
+6. Manage challenge library
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## 👨‍🎓 User Workflow
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+1. Select a challenge
+2. Read requirements
+3. Write HTML, CSS, and JavaScript
+4. Run code
+5. Verify output
+6. Submit solution
+7. Receive AI feedback
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 📌 Example Challenges
+
+### DOM Manipulation
+
+* Search and Highlight Text
+* Event Delegation
+* Dynamic List Rendering
+
+### AJAX
+
+* XMLHttpRequest Table
+* Fetch API Product Listing
+* User Search
+
+### Browser Storage
+
+* Todo List with LocalStorage
+* Theme Persistence
+
+### Performance
+
+* Debounced Search
+* Throttled Scroll Events
+
+---
+
+## 🎯 Future Enhancements
+
+* Firebase Integration
+* User Authentication
+* Challenge Progress Tracking
+* Leaderboards
+* Daily Challenges
+* Hints System
+* Solution History
+* AI Generated Follow-up Challenges
+* Community Challenge Sharing
+* Challenge Analytics
+
+---
+
+## 📸 Core Screens
+
+### Home Page
+
+* Landing page
+* Hero section
+* Feature highlights
+
+### Admin Portal
+
+* Generate challenges
+* Manage question bank
+
+### Practice Playground
+
+* Monaco editors
+* Live preview
+* Console logs
+* AI feedback
+
+---
+
+## 📄 License
+
+This project is intended for learning, experimentation, and frontend interview preparation.
+
+---
+
+Built with ❤️ using Angular, Monaco Editor, Bootstrap, and OpenAI.
